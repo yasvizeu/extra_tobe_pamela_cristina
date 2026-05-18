@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pamela · To Be Exercises</title>
+
+  <style>
+    :root {
+      --bg: #050018;
+      --bg2: #12052c;
+      --paper: #f6f2ea;
+      --text: #f5f5f7;
+      --muted: #cbc3e7;
+      --purple: #8d7bff;
+      --deep-purple: #22154a;
+      --orange: #d58d4b;
+      --line: rgba(255,255,255,.12);
+      --green: #79dba4;
+      --red: #ff8f8f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(141,123,255,.16), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(213,141,75,.12), transparent 24%),
+        linear-gradient(145deg, var(--bg), var(--bg2));
+      color: var(--text);
+      padding: 18px 14px 80px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+
+    .container {
+      width: min(920px, 100%);
+      margin: auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      padding: 34px 22px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(213,141,75,.18), transparent 34%),
+        linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      margin-bottom: 22px;
+      box-shadow: 0 22px 60px rgba(0,0,0,.28);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.06);
+      top: -120px;
+      right: -100px;
+    }
+
+    .eyebrow {
+      color: #efc18f;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .72rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 14vw, 5.4rem);
+      line-height: .9;
+      letter-spacing: -.07em;
+      margin-bottom: 16px;
+    }
+
+    .script { color: var(--purple); font-style: italic; }
+
+    .hero p { color: var(--muted); max-width: 680px; }
+
+    .hero-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 16px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .2s ease;
+      width: 100%;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .btn:active { transform: scale(.98); }
+
+    .btn.primary { background: var(--paper); color: #1c1038; }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--paper);
+      border: 1px solid rgba(255,255,255,.16);
+    }
+
+    .progress-wrap {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(5,0,24,.78);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 24px;
+      padding: 14px;
+      margin: 22px 0 28px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .86rem;
+      margin-bottom: 10px;
+    }
+
+    .progress-head strong { color: var(--paper); }
+
+    .bar {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), #efc18f);
+      transition: .3s ease;
+    }
+
+    .section-title { margin: 36px 0 16px; }
+
+    .section-title span {
+      color: #efc18f;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .72rem;
+      font-weight: 900;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: -.06em;
+      margin-top: 6px;
+    }
+
+    .instructions {
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,250,242,.98), rgba(246,242,234,.95));
+      color: #241942;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.18);
+    }
+
+    .instructions h2 {
+      color: #241942;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .instructions p { color: #5a5067; margin-bottom: 8px; }
+
+    .instructions code {
+      background: rgba(34,21,74,.08);
+      color: #22154a;
+      padding: 2px 6px;
+      border-radius: 7px;
+      font-weight: 800;
+    }
+
+    .exercise-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .exercise-card {
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .exercise-card.done {
+      border-color: rgba(121,219,164,.5);
+      background: rgba(121,219,164,.08);
+    }
+
+    .question {
+      font-weight: 900;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .prompt {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-bottom: 12px;
+    }
+
+    .answer-row {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px;
+      outline: none;
+    }
+
+    input[type="text"]::placeholder { color: rgba(245,245,247,.42); }
+
+    input[type="text"]:focus {
+      border-color: rgba(141,123,255,.80);
+      box-shadow: 0 0 0 4px rgba(141,123,255,.12);
+    }
+
+    .check-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: var(--orange);
+      color: #1c1038;
+      font-weight: 950;
+      cursor: pointer;
+    }
+
+    .options { display: grid; gap: 10px; margin-top: 10px; }
+
+    .option {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .option.correct {
+      background: rgba(121,219,164,.16);
+      border-color: rgba(121,219,164,.48);
+    }
+
+    .option.wrong {
+      background: rgba(255,143,143,.12);
+      border-color: rgba(255,143,143,.38);
+    }
+
+    .feedback {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+
+    .feedback.good { color: var(--green); font-weight: 800; }
+    .feedback.bad { color: var(--red); font-weight: 800; }
+
+    .show-answer {
+      margin-top: 8px;
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    .completion {
+      margin-top: 40px;
+      text-align: center;
+      border-radius: 30px;
+      padding: 34px 20px;
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(141,123,255,.16), transparent 30%),
+        linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+    }
+
+    .completion h2 {
+      font-size: clamp(2rem, 10vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: -.06em;
+      margin-bottom: 12px;
+    }
+
+    .completion p { color: var(--muted); }
+
+    @media (min-width: 760px) {
+      body { padding: 28px 20px 90px; }
+      .hero { padding: 46px; }
+      .hero-actions { grid-template-columns: 1fr 1fr; }
+      .answer-row { grid-template-columns: 1fr auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">To Be · Pronouns · Negative · Questions</div>
+      <h1>Pamela’s<br><span class="script">Exercises ✦</span></h1>
+      <p>
+        Type your answers and click <strong>Check</strong>. Don’t worry about CAPS LOCK.
+        Contractions are accepted: <strong>you are</strong> and <strong>you're</strong> can both be correct.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn primary" onclick="document.getElementById('exercises').scrollIntoView({behavior:'smooth'})">Start Exercises</button>
+        <button class="btn secondary" onclick="resetPractice()">Reset</button>
+      </div>
+    </section>
+
+    <section class="progress-wrap">
+      <div class="progress-head">
+        <strong id="progressText">0 of 30 completed</strong>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+    </section>
+
+    <section class="instructions">
+      <h2>How to answer ✦</h2>
+      <p>You can type with capital letters or lowercase. Example: <code>I AM HAPPY</code> and <code>I am happy</code> are both accepted.</p>
+      <p>You can use apostrophe or write the full form. Example: <code>he isn't my son</code> or <code>he is not my son</code>.</p>
+      <p>For questions, type the complete sentence with <strong>?</strong> or without it. Both are accepted.</p>
+    </section>
+
+    <section id="exercises">
+      <div class="section-title">
+        <span>Part 1</span>
+        <h2>AM · IS · ARE</h2>
+      </div>
+
+      <div class="exercise-list">
+        <div class="exercise-card" data-id="q1">
+          <div class="question">1. I ___ a woman.</div>
+          <p class="prompt">Type only the missing word.</p>
+          <div class="answer-row"><input type="text" data-answer="am" placeholder="Type here..."><button class="check-btn">Check</button></div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="exercise-card" data-id="q2">
+          <div class="question">2. Fábio ___ my husband.</div>
+          <p class="prompt">Type only the missing word.</p>
+          <div class="answer-row"><input type="text" data-answer="is" placeholder="Type here..."><button class="check-btn">Check</button></div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="exercise-card" data-id="q3">
+          <div class="question">3. They ___ at work.</div>
+          <p class="prompt">Type only the missing word.</p>
+          <div class="answer-row"><input type="text" data-answer="are" placeholder="Type here..."><button class="check-btn">Check</button></div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="exercise-card" data-id="q4">
+          <div class="question">4. It ___ a good coffee.</div>
+          <p class="prompt">Type only the missing word.</p>
+          <div class="answer-row"><input type="text" data-answer="is" placeholder="Type here..."><button class="check-btn">Check</button></div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="exercise-card" data-id="q5">
+          <div class="question">5. We ___ home.</div>
+          <p class="prompt">Type only the missing word.</p>
+          <div class="answer-row"><input type="text" data-answer="are" placeholder="Type here..."><button class="check-btn">Check</button></div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="exercise-card" data-id="q6">
+          <div class="question">6. He ___ late.</div>
+          <p class="prompt">Type only the missing word.</p>
+          <div class="answer-row"><input type="text" data-answer="is" placeholder="Type here..."><button class="check-btn">Check</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>Part 2</span>
+        <h2>Pronouns + To Be</h2>
+      </div>
+
+      <section class="instructions" style="margin-bottom:20px;">
+        <h2>Examples ✦</h2>
+
+        <p><code>Sheila is my wife</code> → <code>She is my wife</code></p>
+
+        <p><code>The car is blue</code> → <code>It is blue</code></p>
+
+        <p><code>Jaspe and I are friends</code> → <code>We are friends</code></p>
+      </section>
+
+      <div class="exercise-list">
+        <div class="exercise-card" data-id="q7"><div class="question">7. The cat is orange. →</div><p class="prompt">Rewrite using a pronoun.</p><div class="answer-row"><input type="text" data-answer="It is orange" data-alt="It's orange" placeholder="Example: It is orange"><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q8"><div class="question">8. Mary and Lucas are married. →</div><p class="prompt">Rewrite using a pronoun.</p><div class="answer-row"><input type="text" data-answer="They are married" data-alt="They're married" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q9"><div class="question">9. The kid (female) is nice. →</div><p class="prompt">Rewrite using a pronoun.</p><div class="answer-row"><input type="text" data-answer="She is nice" data-alt="She's nice" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q10"><div class="question">10. The kid (male) is nice. →</div><p class="prompt">Rewrite using a pronoun.</p><div class="answer-row"><input type="text" data-answer="He is nice" data-alt="He's nice" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q11"><div class="question">11. The men are here. →</div><p class="prompt">Rewrite using a pronoun.</p><div class="answer-row"><input type="text" data-answer="They are here" data-alt="They're here" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q12"><div class="question">12. The shoes are here. →</div><p class="prompt">Rewrite using a pronoun.</p><div class="answer-row"><input type="text" data-answer="They are here" data-alt="They're here" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q13"><div class="question">13. The shirt is here. →</div><p class="prompt">Rewrite using a pronoun.</p><div class="answer-row"><input type="text" data-answer="It is here" data-alt="It's here" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+      </div>
+
+      <div class="section-title">
+        <span>Part 3</span>
+        <h2>Negative Form</h2>
+      </div>
+
+      <div class="exercise-list">
+        <div class="exercise-card" data-id="q14"><div class="question">14. I am a dentist. →</div><p class="prompt">Write the negative form.</p><div class="answer-row"><input type="text" data-answer="I am not a dentist" data-alt="I'm not a dentist" placeholder="Example: I am not a dentist"><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q15"><div class="question">15. He is my son. →</div><p class="prompt">Write the negative form. You can use isn't or is not.</p><div class="answer-row"><input type="text" data-answer="He isn't my son" data-alt="He is not my son" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q16"><div class="question">16. We are from Cuba. →</div><p class="prompt">Write the negative form. You can use aren't or are not.</p><div class="answer-row"><input type="text" data-answer="We aren't from Cuba" data-alt="We are not from Cuba" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q17"><div class="question">17. The car is new. →</div><p class="prompt">Write the negative form.</p><div class="answer-row"><input type="text" data-answer="The car isn't new" data-alt="The car is not new,It isn't new,It is not new" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+      </div>
+
+      <div class="section-title">
+        <span>Part 4</span>
+        <h2>Questions</h2>
+      </div>
+
+      <div class="exercise-list">
+        <div class="exercise-card" data-id="q18"><div class="question">18. You are okay. →</div><p class="prompt">Turn into a question.</p><div class="answer-row"><input type="text" data-answer="Are you okay" data-alt="Are you okay?" placeholder="Example: Are you okay?"><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q19"><div class="question">19. She is your daughter. →</div><p class="prompt">Turn into a question.</p><div class="answer-row"><input type="text" data-answer="Is she your daughter" data-alt="Is she your daughter?" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q20"><div class="question">20. They are at home. →</div><p class="prompt">Turn into a question.</p><div class="answer-row"><input type="text" data-answer="Are they at home" data-alt="Are they at home?" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q21"><div class="question">21. It is sunny today. →</div><p class="prompt">Turn into a question.</p><div class="answer-row"><input type="text" data-answer="Is it sunny today" data-alt="Is it sunny today?" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+      </div>
+
+      <div class="section-title">
+        <span>Part 5</span>
+        <h2>Find the Mistake</h2>
+      </div>
+
+      <div class="exercise-list">
+        <div class="exercise-card" data-id="q22"><div class="question">22. They is my friends.</div><p class="prompt">Correct the sentence.</p><div class="answer-row"><input type="text" data-answer="They are my friends" placeholder="Type the corrected sentence"><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q23"><div class="question">23. I are Brazilian.</div><p class="prompt">Correct the sentence.</p><div class="answer-row"><input type="text" data-answer="I am Brazilian" data-alt="I'm Brazilian" placeholder="Type the corrected sentence"><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q24"><div class="question">24. She am angry.</div><p class="prompt">Correct the sentence.</p><div class="answer-row"><input type="text" data-answer="She is angry" data-alt="She's angry" placeholder="Type the corrected sentence"><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+      </div>
+
+      <div class="section-title">
+        <span>Part 6</span>
+        <h2>Translate</h2>
+      </div>
+
+      <div class="exercise-list">
+        <div class="exercise-card" data-id="q25"><div class="question">25. Eu estou em casa.</div><p class="prompt">Translate to English.</p><div class="answer-row"><input type="text" data-answer="I am at home" data-alt="I'm at home,I am home,I'm home" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q26"><div class="question">26. Eles são minha família.</div><p class="prompt">Translate to English.</p><div class="answer-row"><input type="text" data-answer="They are my family" data-alt="They're my family" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q27"><div class="question">27. Ela é minha irmã.</div><p class="prompt">Translate to English.</p><div class="answer-row"><input type="text" data-answer="She is my sister" data-alt="She's my sister" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+        <div class="exercise-card" data-id="q28"><div class="question">28. Nós estamos em casa.</div><p class="prompt">Translate to English.</p><div class="answer-row"><input type="text" data-answer="We are at home" data-alt="We're at home,We are home,We're home" placeholder="Type here..."><button class="check-btn">Check</button></div><div class="feedback"></div></div>
+      </div>
+
+      <div class="section-title">
+        <span>Part 7</span>
+        <h2>Choose the Correct Option</h2>
+      </div>
+
+      <div class="exercise-list">
+        <div class="exercise-card" data-id="q29">
+          <div class="question">29. Jenifer and I ___ friends.</div>
+          <div class="options">
+            <button class="option">am</button>
+            <button class="option">is</button>
+            <button class="option" data-correct="true">are</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="exercise-card" data-id="q30">
+          <div class="question">30. Choose the correct sentence.</div>
+          <div class="options">
+            <button class="option">She are my sister.</button>
+            <button class="option" data-correct="true">She is my sister.</button>
+            <button class="option">She am my sister.</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="completion">
+      <h2>Great job ✦</h2>
+      <p>You practiced To Be, pronouns, negative sentences, questions and translation.</p>
+    </section>
+  </main>
+
+  <script>
+    const totalExercises = document.querySelectorAll('.exercise-card').length;
+    const completed = new Set();
+
+    const contractions = [
+      ["you are", "you're"],
+      ["he is", "he's"],
+      ["she is", "she's"],
+      ["it is", "it's"],
+      ["we are", "we're"],
+      ["they are", "they're"],
+      ["i am", "i'm"],
+      ["is not", "isn't"],
+      ["are not", "aren't"]
+    ];
+
+    function normalize(text) {
+      let value = String(text || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[‘’`´]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/[?.!,;:]/g, '')
+        .replace(/\s*'\s*/g, "'")
+        .replace(/\s+/g, ' ');
+
+      contractions.forEach(([full, contracted]) => {
+        value = value.replaceAll(contracted, full);
+      });
+
+      return value.trim();
+    }
+
+    function allAccepted(input) {
+      const answers = [input.dataset.answer, input.dataset.alt || '']
+        .join(',')
+        .split(',')
+        .map(item => normalize(item))
+        .filter(Boolean);
+
+      return [...new Set(answers)];
+    }
+
+    function updateProgress() {
+      const count = completed.size;
+      const percent = totalExercises ? Math.round((count / totalExercises) * 100) : 0;
+      document.getElementById('progressText').textContent = `${count} of ${totalExercises} completed`;
+      document.getElementById('progressPercent').textContent = `${percent}%`;
+      document.getElementById('fill').style.width = `${percent}%`;
+    }
+
+    function markDone(card) {
+      const id = card.dataset.id;
+      if (!completed.has(id)) {
+        completed.add(id);
+        card.classList.add('done');
+        updateProgress();
+      }
+    }
+
+    function checkTypedAnswer(button) {
+      const card = button.closest('.exercise-card');
+      const input = card.querySelector('input');
+      const feedback = card.querySelector('.feedback');
+      const userAnswer = normalize(input.value);
+      const accepted = allAccepted(input);
+
+      if (!userAnswer) {
+        feedback.textContent = 'Type your answer first.';
+        feedback.className = 'feedback bad';
+        return;
+      }
+
+      if (accepted.includes(userAnswer)) {
+        feedback.textContent = '✅ Correct!';
+        feedback.className = 'feedback good';
+        markDone(card);
+      } else {
+        feedback.innerHTML = `❌ Try again.<div class="show-answer">Tip: check verb order and To Be.</div>`;
+        feedback.className = 'feedback bad';
+      }
+    }
+
+    document.querySelectorAll('.check-btn').forEach(button => {
+      button.addEventListener('click', () => checkTypedAnswer(button));
+    });
+
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          input.closest('.exercise-card').querySelector('.check-btn').click();
+        }
+      });
+    });
+
+    document.querySelectorAll('.option').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.exercise-card');
+        const feedback = card.querySelector('.feedback');
+        const options = card.querySelectorAll('.option');
+
+        options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+
+        if (button.dataset.correct === 'true') {
+          button.classList.add('correct');
+          feedback.textContent = '✅ Correct!';
+          feedback.className = 'feedback good';
+          markDone(card);
+        } else {
+          button.classList.add('wrong');
+          feedback.textContent = '❌ Try again.';
+          feedback.className = 'feedback bad';
+        }
+      });
+    });
+
+    function resetPractice() {
+      completed.clear();
+      document.querySelectorAll('.exercise-card').forEach(card => {
+        card.classList.remove('done');
+        card.querySelectorAll('.option').forEach(option => option.classList.remove('correct', 'wrong'));
+        const input = card.querySelector('input');
+        if (input) input.value = '';
+        const feedback = card.querySelector('.feedback');
+        feedback.textContent = '';
+        feedback.className = 'feedback';
+      });
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    updateProgress();
+  </script>
+</body>
+</html>
